@@ -70,11 +70,16 @@ test("Власник додає монітор, правило та сторін
   await page.locator(".identity").click();
   await expect(page.locator(".event").first()).toBeVisible({ timeout: 12000 });
   await page.getByText("Редагувати").click();
-  await page.getByLabel("Назва").fill("Новий сайт");
+  const name = page.getByLabel("Назва");
+  await expect(name).toHaveValue("Сайт");
+  await name.fill("Новий сайт");
+  await expect(name).toHaveValue("Новий сайт");
   await page.getByText("Зберегти").click();
   await expect(page.locator(".identity")).toContainText("Новий сайт", {
     timeout: 12000,
   });
+  await page.reload();
+  await expect(page.locator(".identity")).toContainText("Новий сайт");
   await page.getByTitle("Вийти").click();
   await page.getByLabel("Електронна пошта").fill(email);
   await page.locator("input[type=password]").fill(password);
