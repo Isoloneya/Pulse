@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { afterNextRender, Component, inject, signal } from "@angular/core";
 import { ActivatedRoute, RouterLink, Router } from "@angular/router";
 import {
   FormBuilder,
@@ -30,7 +30,13 @@ export const range = (min: number, max: number) => [
       ><svg lucideIcon="arrow-left"></svg>Монітори</a
     >
     <h1>{{ id ? "Редагувати монітор" : "Новий монітор" }}</h1>
-    <form class="card form" [formGroup]="form" (ngSubmit)="submit(false)">
+    <form
+      class="card form"
+      [formGroup]="form"
+      (ngSubmit)="submit(false)"
+      [style.visibility]="ready() ? null : 'hidden'"
+      [attr.inert]="ready() ? null : ''"
+    >
       <label
         >Назва<input formControlName="name" placeholder="Основний сайт" />
         @if (c.name.touched && c.name.invalid) {
@@ -123,6 +129,7 @@ export class Editor {
   s = inject(Store);
   router = inject(Router);
   id = inject(ActivatedRoute).snapshot.params["id"];
+  ready = signal(false);
   busy = signal(false);
   error = signal("");
   result = signal<Probe | null>(null);
@@ -139,6 +146,7 @@ export class Editor {
   });
   c = this.form.controls;
   constructor() {
+    afterNextRender(() => this.ready.set(true));
     if (this.id) {
       const m = this.s.get(this.id);
       if (m) this.form.patchValue(m);
@@ -148,7 +156,7 @@ export class Editor {
   }
   async submit(test: boolean) {
     this.form.markAllAsTouched();
-    if (this.form.invalid || this.busy()) return;
+    if (!this.ready() || this.form.invalid || this.busy()) return;
     this.busy.set(true);
     this.error.set("");
     try {
