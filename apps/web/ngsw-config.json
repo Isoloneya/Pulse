@@ -1,0 +1,21 @@
+{
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "pulse",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/*.js",
+          "/*.css",
+          "/index.html",
+          "/*.svg",
+          "/*.png",
+          "/media/*.woff2",
+          "/manifest.webmanifest"
+        ]
+      }
+    }
+  ],
+  "navigationUrls": ["/**", "!/api/**", "!/**/*.*"]
+}
