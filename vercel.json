@@ -1,0 +1,36 @@
+{
+  "framework": null,
+  "regions": ["fra1"],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/pulse/browser",
+  "functions": {
+    "api/queue.ts": {
+      "maxDuration": 100,
+      "experimentalTriggers": [
+        { "type": "queue/v2beta", "topic": "pulse-checks" }
+      ]
+    },
+    "api/pulse.ts": { "maxDuration": 60 }
+  },
+  "crons": [{ "path": "/api/maintenance", "schedule": "0 2 * * *" }],
+  "rewrites": [
+    { "source": "/((?!api/|.*\\.).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(ngsw-worker.js|pulse-worker.js|ngsw.json|index.html)",
+      "headers": [{"key":"Cache-Control","value":"no-cache, must-revalidate"}]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'self' wss://*.neon.tech; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'"
+        }
+      ]
+    }
+  ]
+}

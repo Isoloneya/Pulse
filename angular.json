@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "pulse": {
+      "projectType": "application",
+      "root": "apps/web",
+      "sourceRoot": "apps/web/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "optimization": { "styles": { "inlineCritical": false } },
+            "allowedCommonJsDependencies": [
+              "base64-js",
+              "ipaddr.js",
+              "postgres-array"
+            ],
+            "outputPath": "dist/pulse",
+            "browser": "apps/web/src/main.ts",
+            "index": "apps/web/src/index.html",
+            "tsConfig": "apps/web/tsconfig.json",
+            "styles": ["apps/web/src/styles.css"],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "apps/web/public"
+              }
+            ],
+            "serviceWorker": "apps/web/ngsw-config.json",
+            "outputHashing": "all"
+          },
+          "configurations": {
+            "development": {
+              "optimization": false,
+              "sourceMap": true,
+              "serviceWorker": false
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "pulse:build:development",
+            "proxyConfig": "apps/web/proxy.json"
+          }
+        }
+      }
+    }
+  }
+}
