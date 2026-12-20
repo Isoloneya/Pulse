@@ -28,7 +28,7 @@ bootstrapApplication(App, {
           ),
       ]),
     ),
-    provideServiceWorker("ngsw-worker.js", {
+    provideServiceWorker("pulse-worker.js", {
       enabled: !isDevMode(),
       registrationStrategy: "registerImmediately",
     }),

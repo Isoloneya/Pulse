@@ -57,8 +57,7 @@ import type { Monitor } from "../../../../../../shared/model";
                 ><svg [lucideIcon]="symbols[s.monitors().indexOf(m) % 6]"></svg
               ></i>
               <div>
-                <b>{{ m.name }}</b
-                ><small>{{
+                <b>{{ m.name }}</b><small>{{
                   m.url.replace("https://", "").replace("http://", "")
                 }}</small>
               </div></a

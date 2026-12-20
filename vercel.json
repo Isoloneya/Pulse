@@ -18,6 +18,10 @@
   ],
   "headers": [
     {
+      "source": "/(ngsw-worker.js|pulse-worker.js|ngsw.json|index.html)",
+      "headers": [{"key":"Cache-Control","value":"no-cache, must-revalidate"}]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },

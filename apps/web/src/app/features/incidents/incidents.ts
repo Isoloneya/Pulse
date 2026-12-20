@@ -30,8 +30,9 @@ import { Store, dateTime } from "../../core/store";
             ></svg
           ></i>
           <div>
-            <b>{{ s.get(i.monitor_id)?.name }}</b
-            ><small>{{ i.reason }} · {{ date(i.started_at) }}</small>
+            <b>{{ s.get(i.monitor_id)?.name }}</b><small
+              >{{ i.reason }} · {{ date(i.started_at) }}</small
+            >
             @if (!compact()) {
               <small
                 >Невдалих перевірок — {{ i.failures }}

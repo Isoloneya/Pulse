@@ -12,6 +12,12 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "optimization": { "styles": { "inlineCritical": false } },
+            "allowedCommonJsDependencies": [
+              "base64-js",
+              "ipaddr.js",
+              "postgres-array"
+            ],
             "outputPath": "dist/pulse",
             "browser": "apps/web/src/main.ts",
             "index": "apps/web/src/index.html",

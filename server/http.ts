@@ -130,6 +130,7 @@ export function handler(
       const user = await authenticate(a, b, req, res);
       if (auth.includes(a))
         return reply({ signedIn: !!user && a !== "logout" });
+      if (!user && a === "snapshot") return reply(null);
       if (!user)
         return reply({ error: "Увійдіть у свій обліковий запис." }, 401);
       if (a === "live") {
@@ -141,7 +142,7 @@ export function handler(
           db: new URL(process.env.DATABASE_URL!).pathname.slice(1),
         });
         const query = rawSql(
-          "select id,state,last_checked_at from pulse.monitors where owner_id=$1",
+          "select revision from pulse.revisions where owner_id=$1",
           [user.id],
         );
         return reply({ url, sealed: await realtime.seal({ query }) });

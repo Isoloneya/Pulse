@@ -95,7 +95,7 @@ export class App {
 export class Shell {
   s = inject(Store);
   constructor() {
-    if (!this.s.data()) this.s.refresh.next();
+    this.s.refresh.next();
   }
   nav = [
     ["/dashboard", "layout-dashboard", "Огляд", "Огляд"],

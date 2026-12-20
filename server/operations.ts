@@ -74,6 +74,7 @@ export async function operate(
       check([1, 6, 24, 168, 720].includes(b.hours));
       return q(
         `select max(checked_at) checked_at,round(avg(latency_ms))::int latency_ms,bool_and(ok) ok,
+ count(*)::int samples,count(*) filter(where ok)::int successes,coalesce(sum(latency_ms) filter(where ok),0)::float8 total_latency,
  min(status_code) status_code,max(error) error from checks where monitor_id=$1 and checked_at>=now()-$2::int*interval '1 hour'
  group by floor(extract(epoch from checked_at)/greatest(60,$2::int*20)) order by 1 desc`,
         [id, b.hours],

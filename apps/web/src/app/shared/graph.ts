@@ -101,11 +101,21 @@ export class Graph {
         const values = histories.flat();
         this.error.set("");
         this.count.set(values.length);
-        const latency = average(
-          values.filter((v) => v.ok).map((v) => v.latency_ms),
+        const samplesCount = values.reduce((n, v) => n + (v.samples ?? 1), 0);
+        const successes = values.reduce(
+          (n, v) => n + (v.successes ?? Number(v.ok)),
+          0,
         );
+        const latency = successes
+          ? values.reduce(
+              (n, v) => n + (v.total_latency ?? (v.ok ? v.latency_ms : 0)),
+              0,
+            ) / successes
+          : null;
         this.latency.set(latency === null ? "—" : Math.round(latency) + " мс");
-        this.uptime.set(format((average(values.map((v) => +v.ok)) ?? 0) * 100));
+        this.uptime.set(
+          format(samplesCount ? (successes * 100) / samplesCount : null),
+        );
         if (!values.length) {
           this.uptime.set("—");
           return;

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "tsx scripts/dev.ts",
-    "build": "ng build",
+    "build": "ng build && node scripts/pwa.mjs",
     "test": "tsx --test tests/*.test.ts",
     "e2e": "playwright test",
     "typecheck": "tsc",

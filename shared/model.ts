@@ -6,6 +6,9 @@ export interface Probe {
   error: string | null;
 }
 export interface Check extends Probe {
+  samples?: number;
+  successes?: number;
+  total_latency?: number;
   checked_at: string;
 }
 export interface Config {

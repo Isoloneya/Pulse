@@ -96,7 +96,7 @@ export class Auth {
         this.info.set("Перевірте пошту для продовження.");
       else {
         this.s.data.set(null);
-        this.s.refresh.next();
+
         await this.router.navigateByUrl("/dashboard");
       }
     } catch (e) {

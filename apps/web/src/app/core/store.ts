@@ -1,6 +1,6 @@
 import { createRealtimeClient } from "@neon/realtime/client";
 import { toObservable } from "@angular/core/rxjs-interop";
-import { EMPTY, Observable, from, distinctUntilChanged } from "rxjs";
+import { EMPTY, Observable, defer, distinctUntilChanged } from "rxjs";
 import { inject, Injectable, signal, computed } from "@angular/core";
 import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { Router } from "@angular/router";
@@ -16,14 +16,10 @@ import {
   of,
   catchError,
   throwError,
-  exhaustMap,
+  map,
 } from "rxjs";
 import { demo } from "./demo";
-import {
-  widgetKeys,
-  type Snapshot,
-  type Monitor,
-} from "../../../../../shared/model";
+import { widgetKeys, type Snapshot } from "../../../../../shared/model";
 export const statusText = {
   up: "Працює",
   down: "Недоступний",
@@ -63,7 +59,7 @@ export class Store {
   timeout = 0;
   live = signal<"connecting" | "live" | "fallback">("connecting");
   changes() {
-    return from(this.call("live")).pipe(
+    return defer(() => this.call("live")).pipe(
       switchMap((config) => {
         if (!config) {
           this.live.set("fallback");
@@ -110,7 +106,7 @@ export class Store {
       .subscribe(() => this.refresh.next());
     fromEvent(window, "offline").subscribe(() => this.connected.set(false));
     merge(
-      timer(0, 15000).pipe(
+      timer(15000, 15000).pipe(
         filter(
           (n) =>
             !this.guest() &&
@@ -124,19 +120,22 @@ export class Store {
       .pipe(
         filter(() => !location.pathname.startsWith("/status/")),
         switchMap(() =>
-          this.http.post<Snapshot>("/api/pulse", { action: "snapshot" }).pipe(
-            catchError((e: HttpErrorResponse) =>
-              e.status === 401
-                ? of(this.guest() ? this.data()! : demo())
-                : throwError(() => e),
+          this.http
+            .post<Snapshot | null>("/api/pulse", { action: "snapshot" })
+            .pipe(
+              map((data) => data ?? (this.guest() ? this.data()! : demo())),
+              catchError((e: HttpErrorResponse) =>
+                e.status === 401
+                  ? of(this.guest() ? this.data()! : demo())
+                  : throwError(() => e),
+              ),
+              retry({
+                delay: (_, n) => {
+                  this.connected.set(false);
+                  return timer(Math.min(30000, 1000 * 2 ** n));
+                },
+              }),
             ),
-            retry({
-              delay: (_, n) => {
-                this.connected.set(false);
-                return timer(Math.min(30000, 1000 * 2 ** n));
-              },
-            }),
-          ),
         ),
       )
       .subscribe((data) => {

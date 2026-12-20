@@ -193,10 +193,9 @@ export class Editor {
           <div class="cardhead"><h2>Останні перевірки</h2></div>
           @for (c of m.history; track c.checked_at) {
             <div class="event">
-              <b>{{ date(c.checked_at) }}</b
-              ><span [class]="c.ok ? 'green' : 'danger'">{{
-                c.error || "HTTP " + c.status_code
-              }}</span
+              <b>{{ date(c.checked_at) }}</b><span
+                [class]="c.ok ? 'green' : 'danger'"
+                >{{ c.error || "HTTP " + c.status_code }}</span
               ><small>{{ c.latency_ms }} мс</small>
             </div>
           } @empty {
