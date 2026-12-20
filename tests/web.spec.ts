@@ -1,4 +1,15 @@
 import { test, expect } from "@playwright/test";
+test("Швидке введення назви під час відкриття редактора", async ({ page }) => {
+  await page.goto("/monitors/demo0");
+  for (let i = 0; i < 10; i++) {
+    await page.getByText("Редагувати").click();
+    const name = page.getByLabel("Назва");
+    await name.fill("Оновлена назва");
+    await expect(name).toHaveValue("Оновлена назва");
+    await page.goBack();
+  }
+});
+
 test("Демопанель, темна тема, віджети й телефон", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.locator(".row")).toHaveCount(6);

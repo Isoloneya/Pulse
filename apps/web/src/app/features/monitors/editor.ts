@@ -34,7 +34,9 @@ export const range = (min: number, max: number) => [
       class="card form"
       [formGroup]="form"
       (ngSubmit)="submit(false)"
-      [style.visibility]="ready() ? null : 'hidden'"
+      style="visibility: hidden"
+      inert
+      [style.visibility]="ready() ? 'visible' : 'hidden'"
       [attr.inert]="ready() ? null : ''"
     >
       <label
@@ -146,7 +148,7 @@ export class Editor {
   });
   c = this.form.controls;
   constructor() {
-    afterNextRender(() => this.ready.set(true));
+    afterNextRender(() => requestAnimationFrame(() => this.ready.set(true)));
     if (this.id) {
       const m = this.s.get(this.id);
       if (m) this.form.patchValue(m);
