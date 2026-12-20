@@ -1,0 +1,9 @@
+var
+docs
+.env*
+test-results
+.angular
+dist
+node_modules
+*.log
+.git
